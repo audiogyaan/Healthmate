@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HealthLens AI — AI Healthcare Platform (Frontend Demo)</title>
+<meta name="description" content="HealthLens AI: a frontend-only demo of an AI healthcare platform for a college innovation project. All data and AI results are simulated.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="progress"></div>
+<div id="bgCanvas" aria-hidden="true"></div>
+
+<!-- ================= LANDING ================= -->
+<div id="landing">
+  <div class="l-nav">
+    <div class="brand" style="padding:0"><div class="logo" data-icon="eye" data-size="22"></div><div>HealthLens AI<small>Frontend Demo</small></div></div>
+    <div class="btns">
+      <button class="btn hide-sm" data-action="startPresent"><span data-icon="monitor" data-size="16"></span>Presentation Mode</button>
+      <button class="btn primary" data-action="enterApp">Open Dashboard</button>
+    </div>
+  </div>
+  <section class="hero">
+    <div>
+      <span class="badge teal">College Innovation Project · Prototype</span>
+      <h1>See your health <em>clearly</em> with AI-powered lenses.</h1>
+      <p>HealthLens AI brings a health companion, online doctor consults, nearby hospitals and pharmacies, ambulance tracking and AI lenses into one futuristic dashboard. Every result in this demo is simulated — no real AI, no real medical data.</p>
+      <div class="btns">
+        <button class="btn primary" data-action="enterApp"><span data-icon="play" data-size="16"></span>Launch Dashboard</button>
+        <button class="btn" data-action="startPresent"><span data-icon="monitor" data-size="16"></span>Start Presentation</button>
+        <button class="btn danger" data-action="enterApp" data-page="ambulance"><span data-icon="activity" data-size="16"></span>Ambulance Demo</button>
+        <button class="btn" data-action="enterApp" data-page="feasibility"><span data-icon="layers" data-size="16"></span>View Feasibility</button>
+      </div>
+      <div class="l-stats"><div><b>14</b><span>Health features</span></div><div><b>5</b><span>New smart services</span></div><div><b>4</b><span>AI "Lenses"</span></div></div>
+    </div>
+    <div class="orb">
+      <div class="c3d hero3d" id="heroCanvas" aria-label="3D DNA helix animation"></div>
+      <div class="chipf" style="top:6%;left:4%">🤖 Health Mate</div>
+      <div class="chipf" style="top:20%;right:-2%;animation-delay:1s">🩺 Online Doctor</div>
+      <div class="chipf" style="bottom:18%;left:-4%;animation-delay:2s">🏥 Nearby Hospital</div>
+      <div class="chipf" style="bottom:4%;right:8%;animation-delay:3s">🚑 Ambulance Tracking</div>
+    </div>
+  </section>
+  <h2 class="sec-title">Explore all <em>features</em></h2>
+  <section class="l-feats" id="landFeats"></section>
+  <div class="disclaimer info" style="max-width:1100px;margin:0 auto 40px;width:calc(100% - 12vw)"><span data-icon="alert"></span><div><b>Demo notice:</b> HealthLens AI is an educational prototype. It does not diagnose, prescribe, or give real medical advice. All AI outputs, sensor readings and records shown are sample data.</div></div>
+</div>
+
+<!-- ================= APP ================= -->
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand" data-action="showLanding"><div class="logo" data-icon="eye" data-size="22"></div><div>HealthLens AI<small>Care · Vision · Insight</small></div></div>
+    <nav id="nav" aria-label="Main navigation"></nav>
+    <div class="side-foot"><b>Demo mode</b><br>All data is simulated. Not for real medical use.</div>
+  </aside>
+  <div class="scrim" id="scrim" data-action="closeMenu"></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn" id="menuBtn" data-action="openMenu" aria-label="Open menu" data-icon="menu"></button>
+      <div class="search">
+        <span data-icon="search" data-size="18"></span>
+        <input id="globalSearch" type="search" placeholder="Search modules… (e.g. hospital, ambulance, doctor)" autocomplete="off">
+        <div class="search-results" id="searchResults"></div>
+      </div>
+      <div class="spacer"></div>
+      <button class="icon-btn" data-action="startPresent" title="Presentation mode" data-icon="monitor"></button>
+      <button class="icon-btn" data-action="toggleTheme" title="Toggle light / dark" id="themeBtn" data-icon="sun"></button>
+      <button class="icon-btn" data-action="exportData" title="Export demo records (JSON)" data-icon="download"></button>
+      <button class="icon-btn" data-action="resetData" title="Reset demo data" data-icon="refresh"></button>
+      <button class="icon-btn" data-action="showNotifications" title="Notifications"><span data-icon="bell"></span><span class="dot"></span></button>
+      <button class="profile" data-action="showProfile"><div class="avatar">AS</div><div style="text-align:left"><b>Aarav Sharma</b><small>Demo user</small></div></button>
+    </header>
+
+    <main id="pages">
+
+      <!-- DASHBOARD -->
+      <section class="page" id="page-dashboard">
+        <div class="card hero-card grid" style="display:flex;margin-bottom:18px">
+          <div>
+            <span class="badge teal">Demo data</span>
+            <h2 style="margin-top:10px" id="greeting">Welcome back, Aarav 👋</h2>
+            <p class="muted" style="max-width:520px">Here is your sample health overview. Try the AI Lenses, add a medicine reminder, or start the presentation mode.</p>
+            <div class="btns" style="margin-top:16px">
+              <button class="btn primary" data-action="nav" data-page="pharma"><span data-icon="camera" data-size="16"></span>Scan a medicine</button>
+              <button class="btn" data-action="nav" data-page="mate"><span data-icon="chat" data-size="16"></span>Ask Health Mate</button>
+            </div>
+          </div>
+          <div class="ring" id="dashRing"></div>
+        </div>
+        <div class="grid g4" id="dashStats"></div>
+        <h3 class="sec-sub">All features</h3>
+        <div class="fgrid" id="dashFeats"></div>
+        <div class="grid g2">
+          <div class="card"><h3><span class="l"><span data-icon="eye"></span>3D Body Explorer</span><span class="badge">Interactive · Demo</span></h3>
+            <div class="c3d tall" id="bodyCanvas"></div>
+            <div class="tip3d"><span data-icon="play" data-size="14"></span>Drag to rotate · click a glowing organ to inspect</div></div>
+          <div class="card"><h3><span class="l"><span data-icon="activity"></span>Organ insights</span><span class="badge warn">Sample values</span></h3><div class="list" id="bodyInfo"></div></div>
+        </div>
+        <div class="grid g2">
+          <div class="card"><h3><span class="l"><span data-icon="activity"></span>Weekly steps</span><span class="badge">Demo</span></h3><div id="dashChart"></div></div>
+          <div class="card"><h3><span class="l"><span data-icon="heart"></span>Resting heart rate (bpm)</span><span class="badge">Demo</span></h3><div id="dashChart2"></div></div>
+        </div>
+        <div class="grid g3">
+          <div class="card"><h3><span class="l"><span data-icon="eye"></span>Recent scans</span></h3><div class="list" id="recentScans"></div></div>
+          <div class="card"><h3><span class="l"><span data-icon="bell"></span>Today's reminders</span><button class="btn sm" data-action="nav" data-page="med">Manage</button></h3><div class="list" id="dashReminders"></div></div>
+          <div class="card"><h3><span class="l"><span data-icon="play"></span>Quick actions</span></h3>
+            <div class="grid g2" style="margin:0;gap:10px">
+              <button class="btn" data-action="nav" data-page="report"><span data-icon="file" data-size="16"></span>Report</button>
+              <button class="btn" data-action="nav" data-page="rx"><span data-icon="clipboard" data-size="16"></span>Rx</button>
+              <button class="btn" data-action="nav" data-page="food"><span data-icon="food" data-size="16"></span>Food</button>
+              <button class="btn" data-action="nav" data-page="consult"><span data-icon="user" data-size="16"></span>Doctor</button>
+              <button class="btn" data-action="nav" data-page="drug"><span data-icon="shield" data-size="16"></span>Safety</button>
+              <button class="btn" data-action="nav" data-page="mind"><span data-icon="heart" data-size="16"></span>Mood</button>
+            </div>
+          </div>
+        </div>
+        <div class="card"><h3><span class="l"><span data-icon="activity"></span>Activity summary</span></h3><div class="list" id="dashActivity"></div></div>
+      </section>
+
+      <!-- PHARMALENS -->
+      <section class="page" id="page-pharma">
+        <div class="page-head"><h2><span class="tag-ic" data-icon="pill"></span>PharmaLens</h2><p>Upload or capture a medicine package to see a sample information card.</p></div>
+        <div class="disclaimer"><span data-icon="alert"></span><div><b>Simulated demo information.</b> No image is analysed or uploaded anywhere. Always read the actual label and ask a pharmacist or doctor before using any medicine.</div></div>
+        <div class="split"><div class="card lens" data-lens="pharma"></div><div class="card" id="result-pharma"></div></div>
+        <div class="card" style="margin-top:18px"><h3><span class="l"><span data-icon="box"></span>3D package viewer</span><span class="badge warn">Simulated model</span></h3><div class="c3d" id="pillCanvas"></div><div class="tip3d"><span data-icon="play" data-size="14"></span>Drag to rotate the sample medicine pack and tablets. Illustrative model only.</div></div>
+      </section>
+
+      <!-- REPORTLENS -->
+      <section class="page" id="page-report">
+        <div class="page-head"><h2><span class="tag-ic" data-icon="file"></span>ReportLens</h2><p>Upload a medical report to see a sample summary with simple-language explanations.</p></div>
+        <div class="disclaimer"><span data-icon="alert"></span><div><b>Simulated summary.</b> Your file is not read or sent anywhere. A real report must be interpreted by your doctor.</div></div>
+        <div class="split"><div class="card lens" data-lens="report"></div><div class="card" id="result-report"></div></div>
+      </section>
+
+      <!-- PRESCRIPTIONLENS -->
+      <section class="page" id="page-rx">
+        <div class="page-head"><h2><span class="tag-ic" data-icon="clipboard"></span>PrescriptionLens</h2><p>Demonstrates OCR-style text extraction from a prescription image.</p></div>
+        <div class="disclaimer bad"><span data-icon="alert"></span><div><b>Never guess unclear handwriting.</b> Unclear text is flagged, not interpreted. Always verify every medicine and dose with your doctor or pharmacist.</div></div>
+        <div class="split"><div class="card lens" data-lens="rx"></div><div class="card" id="result-rx"></div></div>
+      </section>
+
+      <!-- FOODLENS -->
+      <section class="page" id="page-food">
+        <div class="page-head"><h2><span class="tag-ic" data-icon="food"></span>FoodLens</h2><p>Upload a food photo to see a sample estimate of nutrition and ingredients.</p></div>
+        <div class="disclaimer"><span data-icon="alert"></span><div><b>Nutrition values are estimates</b> and shown for demonstration. Portion size, recipe and preparation change real values.</div></div>
+        <div class="split"><div class="card lens" data-lens="food"></div><div class="card" id="result-food"></div></div>
+      </section>
+
+      <!-- HEALTH MATE -->
+      <section class="page" id="page-mate">
+        <div class="page-head"><h2><span class="tag-ic" data-icon="chat"></span>Health Mate</h2><p>Your friendly health companion for general education and a simple daily plan. It uses keyword rules, not a real AI model.</p></div>
+        <div class="disclaimer"><span data-icon="alert"></span><div>Health Mate gives general information only. It <b>does not diagnose diseases or prescribe medicines</b>. In an emergency, call 112.</div></div>
+        <div class="split">
+          <div class="card chat">
+            <div class="ai-head"><div class="c3d" id="aiOrb" aria-hidden="true"></div><div style="flex:1"><b>Health Mate</b><br><span class="muted small">Demo companion · rule-based replies</span></div><button class="btn sm" id="voiceBtn" data-action="toggleVoice">🔈 Voice: off</button></div>
+            <div class="chips" id="chatChips"></div>
+            <div class="chat-log" id="chatLog"></div>
+            <form class="chat-input" id="chatForm"><input class="inp" id="chatInput" placeholder="Ask a general health question…" autocomplete="off"><button class="btn primary" type="submit">Send</button></form>
+          </div>
+          <div class="card"><h3><span class="l"><span data-icon="check"></span>Today's plan with your Mate</span></h3>
+            <label class="check"><input type="checkbox">Drink a glass of water now</label>
+            <label class="check"><input type="checkbox">Take medicines on time</label>
+            <label class="check"><input type="checkbox">Walk for 20 minutes</label>
+            <label class="check"><input type="checkbox">2 minutes of slow breathing</label>
+            <label class="check"><input type="checkbox">Sleep 7 to 9 hours tonight</label>
+            <div class="btns" style="margin-top:14px"><button class="btn sm primary" data-action="nav" data-page="consult">Talk to a doctor</button><button class="btn sm" data-action="nav" data-page="med">Reminders</button></div></div>
+        </div>
+      </section>
+
+      <!-- RECORDS -->
+      <section class="page" id="page-records">
+        <div class="page-head"><h2><span class="tag-ic" data-icon="folder"></span>Health Records</h2><p>Sample personal health profile with allergies, history, reports and vaccinations.</p></div>
+        <div class="disclaimer info"><span data-icon="alert"></span><div>All records are fictional sample data stored only in this browser tab's memory. Use <b>Export JSON</b> to download them.</div></div>
+        <div class="btns" style="margin-bottom:16px"><button class="btn primary" data-action="exportData"><span data-icon="download" data-size="16"></span>Export JSON</button><button class="btn" data-action="resetData"><span data-icon="refresh" data-size="16"></span>Reset demo data</button></div>
+        <div class="card"><div class="tabs" id="recTabs"></div><div id="recBody"></div></div>
+      </section>
+
+      <!-- DRUG SAFETY -->
+      <section class="page" id="page-drug">
+        <div class="page-head"><h2><span class="tag-ic" data-icon="shield"></span>Drug Safety</h2><p>Pick two items to see a demo interaction and precaution check.</p></div>
+        <div class="disclaimer bad"><span data-icon="alert"></span><div><b>Real medication safety must be verified by a qualified healthcare professional.</b> This tool uses a tiny sample list and cannot detect every interaction. "No match" never means "safe".</div></div>
+        <div class="split">
+          <div class="card"><h3><span class="l"><span data-icon="pill"></span>Interaction checker</span></h3>
+            <label class="field">First medicine<select id="drugA"></select></label>
+            <label class="field">Second medicine / substance<select id="drugB"></select></label>
+            <button class="btn primary" data-action="checkDrug">Check (demo)</button>
+          </div>
+          <div class="card" id="drugResult"><div class="empty"><span data-icon="shield" data-size="44"></span>Choose two items and press Check.</div></div>
+        </div>
+        <div class="card" style="margin-top:18px"><h3><span class="l"><span data-icon="layers"></span>3D molecule view</span><span class="badge warn">Illustrative, not real structures</span></h3><div class="c3d" id="molCanvas"></div><div class="tip3d"><span data-icon="play" data-size="14"></span>Press "Check" to link the two molecules. Beam colour shows the demo severity.</div></div>
+      </section>
+
+      <!-- MEDMINDER -->
+      <section class="page" id="page-med">
+        <div class="page-head"><h2><span class="tag-ic" data-icon="bell"></span>MedMinder</h2><p>Add, edit, delete and mark medicine reminders as taken.</p></div>
+        <div class="grid g3" id="medStats"></div>
+        <div class="card"><h3><span class="l"><span data-icon="bell"></span>Reminders</span><button class="btn primary sm" data-action="addMed"><span data-icon="plus" data-size="14"></span>Add reminder</button></h3><div class="list" id="medList"></div></div>
+      </section>
+
+      <!-- MINDCARE -->
+      <section class="page" id="page-mind">
+        <div class="page-head"><h2><span class="tag-ic" data-icon="heart"></span>MindCare</h2><p>A gentle space for mood check-ins, calming activities and journaling.</p></div>
+        <div class="disclaimer info"><span data-icon="alert"></span><div>MindCare is supportive wellbeing content, not a diagnosis or treatment. If you feel overwhelmed or unsafe, please talk to someone you trust or a qualified professional or local helpline.</div></div>
+        <div class="grid g2">
+          <div class="card"><h3><span class="l"><span data-icon="heart"></span>How are you feeling today?</span></h3><div class="mood-row" id="moodRow"></div><p class="muted" id="moodMsg" style="margin-top:14px;min-height:44px">Pick the option closest to how you feel right now.</p><div class="list" id="moodHistory" style="margin-top:10px"></div></div>
+          <div class="card"><h3><span class="l"><span data-icon="edit"></span>Wellbeing journal</span></h3>
+            <label class="field">Write a few lines (stays in this tab only)<textarea id="journalText" placeholder="Today I felt… I am grateful for…"></textarea></label>
+            <button class="btn primary sm" data-action="saveJournal">Save entry</button>
+            <div class="list" id="journalList" style="margin-top:14px"></div></div>
+        </div>
+        <div class="grid g4" id="calmCards"></div>
+      </section>
+
+      <!-- BODYCARE -->
+      <section class="page" id="page-body">
+        <div class="page-head"><h2><span class="tag-ic" data-icon="activity"></span>BodyCare</h2><p>General wellness tracking for hydration, sleep and daily activity.</p></div>
+        <div class="grid g3">
+          <div class="card"><h3><span class="l"><span data-icon="drop"></span>Hydration</span><span class="badge" id="waterText"></span></h3><div class="drops" id="waterDrops"></div><div class="btns" style="margin-top:14px"><button class="btn sm" data-action="waterMinus">− Glass</button><button class="btn primary sm" data-action="waterPlus">+ Glass</button></div></div>
+          <div class="card"><h3><span class="l"><span data-icon="moon"></span>Sleep (last 7 nights)</span></h3><div id="sleepChart"></div>
+            <div class="form-row" style="margin-top:10px"><input class="inp" id="sleepInput" type="number" min="0" max="14" step="0.5" placeholder="Hours last night"><button class="btn sm" data-action="logSleep">Log sleep</button></div></div>
+          <div class="card"><h3><span class="l"><span data-icon="activity"></span>Daily activity</span></h3><div style="display:flex;gap:16px;align-items:center"><div class="ring" id="stepsRing"></div><div><b id="stepsText" style="font-size:20px"></b><p class="muted small">Goal: 8,000 steps</p><button class="btn sm primary" data-action="addSteps" style="margin-top:8px">+500 steps</button></div></div></div>
+        </div>
+        <div class="grid g3" id="bodyTips"></div>
+      </section>
+
+      <!-- ONLINE DOCTOR CONSULT -->
+      <section class="page" id="page-consult">
+        <div class="page-head"><h2><span class="tag-ic" data-icon="user"></span>Online Doctor Consult</h2><p>Start a demo video consultation or book an appointment with sample doctors.</p></div>
+        <div class="disclaimer info"><span data-icon="alert"></span><div>Doctors, video and replies are simulated. No real appointment or consultation takes place.</div></div>
+        <div class="card" style="margin-bottom:18px"><div class="c3d short" id="pulseCanvas" aria-hidden="true"></div></div>
+        <div class="card callroom" id="callRoom" hidden>
+          <h3><span class="l"><span data-icon="camera"></span><span id="callName"></span></span><span class="badge bad">● DEMO CALL <span id="callTime">00:00</span></span></h3>
+          <div class="split">
+            <div class="video"><div id="callDoc"></div><div class="selfbox" id="selfBox"><video id="selfVideo" autoplay muted playsinline></video><span>Camera off</span></div></div>
+            <div class="callchat"><div class="chat-log" id="callLog"></div><div class="chips" id="callQuick"></div>
+              <form class="chat-input" id="callForm"><input class="inp" id="callInput" placeholder="Type your message…" autocomplete="off"><button class="btn primary" type="submit">Send</button></form></div>
+          </div>
+          <div class="btns" style="margin-top:14px"><button class="btn" data-action="toggleCam">Camera on / off</button><button class="btn danger" data-action="endCall">End call</button></div>
+        </div>
+        <div class="chips" id="docChips"></div>
+        <div class="search" style="max-width:360px;margin-bottom:16px"><span data-icon="search" data-size="18"></span><input id="docSearch" type="search" placeholder="Search doctors…"></div>
+        <div class="grid g3" id="docGrid"></div>
+        <div class="card"><h3><span class="l"><span data-icon="check"></span>My demo appointments</span></h3><div class="list" id="apptList"></div></div>
+      </section>
+
+      <!-- NEARBY HOSPITALS -->
+      <section class="page" id="page-hospital">
+        <div class="page-head"><h2><span class="tag-ic" data-icon="plus"></span>Nearby Hospitals</h2><p>See sample hospitals around you, or open a real search in Google Maps.</p></div>
+        <div class="disclaimer"><span data-icon="alert"></span><div>The hospitals listed here are <b>fictional</b>. For real places use the Google Maps button. In an emergency, call <a href="tel:112">112</a>.</div></div>
+        <div class="card" style="margin-bottom:18px"><h3><span class="l"><span data-icon="layers"></span>3D city map</span><span class="badge warn">Fictional demo map</span></h3><div class="c3d tall" id="hospCanvas"></div><div class="tip3d"><span data-icon="play" data-size="14"></span>Drag to rotate · click a pin or a list item to see the route.</div></div>
+        <div class="card"><h3><span class="l"><span data-icon="search"></span>Sample results</span><button class="btn primary sm" data-action="openMaps" data-q="hospitals near me">Search real ones on Google Maps ↗</button></h3><div class="chips" id="hospChips"></div><div class="list" id="hospList"></div></div>
+      </section>
+
+      <!-- AMBULANCE -->
+      <section class="page" id="page-ambulance">
+        <div class="page-head"><h2><span class="tag-ic" data-icon="activity"></span>Ambulance Tracking</h2><p>Request a demo ambulance and watch it travel to you on the 3D map.</p></div>
+        <div class="disclaimer bad"><span data-icon="alert"></span><div><b>Demo only: no ambulance is called.</b> In a real emergency in India, call <a href="tel:112">112</a> or <a href="tel:108">108</a> (availability of 108 varies by state).</div></div>
+        <div class="grid g3">
+          <div class="card"><h3><span class="l"><span data-icon="alert"></span>Request</span></h3><button class="sos" data-action="startAmb">🚑 Request ambulance (demo)</button><button class="btn sm" id="ambCancel" data-action="cancelAmb" style="margin-top:14px">Cancel request</button></div>
+          <div class="card"><h3><span class="l"><span data-icon="activity"></span>Estimated arrival</span></h3><div class="temp-big" id="ambEta">--</div><p class="muted small" id="ambDist"></p><div class="mini-bar"><i id="ambBar" style="width:0;transition:width .5s linear"></i></div></div>
+          <div class="card"><h3><span class="l"><span data-icon="user"></span>Driver</span></h3><div id="ambDriver"></div></div>
+        </div>
+        <div class="split wide-left">
+          <div class="card"><h3><span class="l"><span data-icon="layers"></span>Live route</span><span class="badge warn">Simulated GPS</span></h3><div class="c3d tall" id="ambCanvas"></div></div>
+          <div class="card"><h3><span class="l"><span data-icon="check"></span>Status</span></h3><div class="timeline" id="ambSteps"></div></div>
+        </div>
+      </section>
+
+      <!-- NEARBY PHARMA STORE -->
+      <section class="page" id="page-nearpharm">
+        <div class="page-head"><h2><span class="tag-ic" data-icon="box"></span>Nearby Pharma Store</h2><p>Find medical stores around you and place a demo order.</p></div>
+        <div class="disclaimer"><span data-icon="alert"></span><div>The stores listed here are <b>fictional</b> and orders are not delivered. For real stores use the Google Maps button.</div></div>
+        <div class="card" style="margin-bottom:18px"><h3><span class="l"><span data-icon="layers"></span>3D city map</span><span class="badge warn">Fictional demo map</span></h3><div class="c3d tall" id="shopCanvas"></div><div class="tip3d"><span data-icon="play" data-size="14"></span>Drag to rotate · click a pin or a list item to see the route.</div></div>
+        <div class="card"><h3><span class="l"><span data-icon="search"></span>Sample results</span><button class="btn primary sm" data-action="openMaps" data-q="pharmacy near me">Search real ones on Google Maps ↗</button></h3><div class="chips" id="shopChips"></div><div class="list" id="shopList"></div></div>
+      </section>
+
+      <!-- FEASIBILITY -->
+      <section class="page" id="page-feasibility">
+        <div class="page-head"><h2><span class="tag-ic" data-icon="layers"></span>Project Feasibility</h2><p>What is possible with HTML/CSS/JavaScript alone, and what needs AI models or a backend.</p></div>
+        <div class="grid g4" id="fsSummary"></div>
+        <div class="card" style="margin-bottom:18px"><h3><span class="l"><span data-icon="layers"></span>Feature feasibility matrix</span></h3>
+          <div class="chips" id="fsChips"></div>
+          <div class="table-wrap"><table><thead><tr><th>Feature</th><th>Status</th><th>Technology needed</th><th>Difficulty</th></tr></thead><tbody id="fsBody"></tbody></table></div></div>
+        <div class="grid g2">
+          <div class="card"><h3><span class="l"><span data-icon="check"></span>Required technologies</span></h3>
+            <div class="chips"><span class="badge">HTML5</span><span class="badge">CSS3</span><span class="badge">JavaScript</span><span class="badge teal">Python</span><span class="badge teal">Maps API &amp; Geolocation</span><span class="badge teal">WebRTC video</span><span class="badge teal">OpenCV</span><span class="badge teal">Tesseract / PaddleOCR</span><span class="badge teal">TensorFlow / PyTorch</span><span class="badge warn">FastAPI / Flask</span><span class="badge warn">PostgreSQL</span><span class="badge warn">WebSocket live GPS</span><span class="badge bad">Auth &amp; encryption</span></div>
+            <h4 style="margin:16px 0 8px">MVP features</h4>
+            <ul class="clean"><li><span data-icon="check" data-size="16"></span>Medicine reminders &amp; records</li><li><span data-icon="check" data-size="16"></span>Prescription OCR (with doctor verification)</li><li><span data-icon="check" data-size="16"></span>Nearby hospital and pharmacy search</li><li><span data-icon="check" data-size="16"></span>Appointment booking</li></ul>
+            <h4 style="margin:16px 0 8px">Future advanced features</h4>
+            <ul class="clean"><li><span data-icon="play" data-size="16"></span>Food recognition model with portion estimation</li><li><span data-icon="play" data-size="16"></span>Handwriting recognition model</li><li><span data-icon="play" data-size="16"></span>Live ambulance GPS with hospital alerts</li><li><span data-icon="play" data-size="16"></span>Clinically reviewed drug-interaction database</li></ul></div>
+          <div class="card"><h3><span class="l"><span data-icon="play"></span>Development roadmap</span></h3>
+            <div class="timeline">
+              <div class="tl-item"><h4>Phase 1 · Frontend prototype <span class="badge ok">Done</span></h4><p class="muted small">UI/UX, navigation, demo data and simulated interactions (this project).</p></div>
+              <div class="tl-item"><h4>Phase 2 · Backend &amp; storage</h4><p class="muted small">REST API, user accounts, database, secure file storage. Weeks 3–6.</p></div>
+              <div class="tl-item"><h4>Phase 3 · Vision &amp; OCR</h4><p class="muted small">OpenCV preprocessing, OCR and blur detection. Weeks 6–10.</p></div>
+              <div class="tl-item"><h4>Phase 4 · ML models</h4><p class="muted small">Food and package classifiers, handwriting models, evaluation. Weeks 10–16.</p></div>
+              <div class="tl-item"><h4>Phase 5 · Safety, privacy, pilot</h4><p class="muted small">Clinical review, security audit, regulatory and privacy compliance, user testing.</p></div>
+            </div></div>
+        </div>
+      </section>
+
+      <!-- PRIVACY -->
+      <section class="page" id="page-privacy">
+        <div class="page-head"><h2><span class="tag-ic" data-icon="lock"></span>Privacy &amp; Security</h2><p>Why protecting medical information matters, and what this demo does (and does not) do.</p></div>
+        <div class="disclaimer bad"><span data-icon="alert"></span><div><b>Important:</b> This demo has <b>no real encryption, no secure cloud storage and no HIPAA, GDPR or DPDP compliance</b>. Do not enter real personal or medical information.</div></div>
+        <div class="grid g3">
+          <div class="card hover"><div class="feat-ico" data-icon="lock"></div><h3>Medical data is sensitive</h3><p class="d">Health information can reveal conditions, medications and habits. Misuse can lead to discrimination, fraud or emotional harm, so it deserves the highest level of care.</p></div>
+          <div class="card hover"><div class="feat-ico" data-icon="shield"></div><h3>Principles for a real product</h3><ul class="clean"><li><span data-icon="check" data-size="16"></span>Collect only what is needed</li><li><span data-icon="check" data-size="16"></span>Ask for clear consent</li><li><span data-icon="check" data-size="16"></span>Encrypt in transit and at rest</li><li><span data-icon="check" data-size="16"></span>Role-based access &amp; audit logs</li><li><span data-icon="check" data-size="16"></span>Let users export and delete data</li></ul></div>
+          <div class="card hover"><div class="feat-ico" data-icon="monitor"></div><h3>What this demo does</h3><ul class="clean"><li><span data-icon="check" data-size="16"></span>Runs fully in your browser</li><li><span data-icon="check" data-size="16"></span>Uploaded images and camera preview stay on your device</li><li><span data-icon="check" data-size="16"></span>Does not send your records to any server (the Google Maps button opens Google)</li><li><span data-icon="alert" data-size="16"></span>Does not encrypt anything</li><li><span data-icon="alert" data-size="16"></span>Data is lost when you reload</li></ul></div>
+        </div>
+        <div class="grid g2">
+          <div class="card"><h3><span class="l"><span data-icon="check"></span>Personal privacy checklist</span></h3>
+            <label class="check"><input type="checkbox">Use strong, unique passwords and enable two-factor authentication.</label>
+            <label class="check"><input type="checkbox">Avoid sharing prescriptions or reports on public chats.</label>
+            <label class="check"><input type="checkbox">Review which apps can access your camera and photos.</label>
+            <label class="check"><input type="checkbox">Use only official, trusted health apps and updates.</label>
+            <label class="check"><input type="checkbox">Delete old exported health files you no longer need.</label></div>
+          <div class="card"><h3><span class="l"><span data-icon="trash"></span>Clear demo data</span></h3><p class="muted" style="margin-bottom:14px">Reset all sample reminders, journal entries, appointments and requests back to their original demo values.</p><button class="btn danger" data-action="resetData"><span data-icon="refresh" data-size="16"></span>Reset demo data</button></div>
+        </div>
+      </section>
+
+    </main>
+    <footer class="foot">HealthLens AI · Frontend prototype for a college innovation project · All data and AI results are simulated · Not medical advice</footer>
+  </div>
+</div>
+
+<!-- Presentation bar -->
+<div id="presBar">
+  <button class="btn sm" data-action="presPrev">◀ Prev</button>
+  <div class="lbl" id="presLabel"></div>
+  <button class="btn sm" data-action="presNext">Next ▶</button>
+  <button class="btn sm" id="presAuto" data-action="presAuto">Auto: off</button>
+  <button class="btn sm danger" data-action="presExit">Exit</button>
+</div>
+
+<div class="modal" id="modal" data-action="modalBackdrop"><div class="modal-box" id="modalBox"></div></div>
+<div id="toasts" aria-live="polite"></div>
+
+<!-- Three.js (3D). Needs internet once; the rest of the app works offline. -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="images.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
